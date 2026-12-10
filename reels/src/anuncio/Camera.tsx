@@ -11,7 +11,7 @@ type Props = {
 
 const CameraInner = ({arquivo, zooms, desfoques}: Props) => {
 	const frame = useCurrentFrame();
-	const {fps} = useVideoConfig();
+	const {fps, durationInFrames} = useVideoConfig();
 	const t = frame / fps;
 
 	let escala = 1;
@@ -40,7 +40,10 @@ const CameraInner = ({arquivo, zooms, desfoques}: Props) => {
 				filter: d > 0 ? `blur(${(d * 22).toFixed(2)}px) brightness(${(1 - d * 0.12).toFixed(3)})` : 'none',
 			}}
 		>
-			<Video name="Anúncio (vídeo original)" src={staticFile(arquivo)} objectFit="cover" style={{width: '100%', height: '100%'}} />
+			<Video
+				name="Anúncio (vídeo original)"
+				src={staticFile(arquivo)}
+				volume={(f) => interpolate(f, [durationInFrames - 4, durationInFrames - 1], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} objectFit="cover" style={{width: '100%', height: '100%'}} />
 		</AbsoluteFill>
 	);
 };

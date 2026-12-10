@@ -4,6 +4,7 @@ import {Camera} from './Camera';
 import {LegendaRef} from './LegendaRef';
 import {Queimadura} from './Queimadura';
 import {Selo} from './Selo';
+import {TituloFixo} from './TituloFixo';
 
 // Anúncio editado no padrão da referência:
 // legenda com linha sans digitada letra a letra e linha em serifa itálica
@@ -38,7 +39,7 @@ export const AnuncioCleide = () => {
 				<Queimadura name="Queimadura (volta ao Gabriel)" from={406} durationInFrames={11} direcao="esquerda" />
 			</Track>
 			<Track name="Legenda">
-				<LegendaRef name="“O peito ficava mais fechado.”" from={0} durationInFrames={102} centroY={450} linhas={[{texto: "“O peito ficava", estilo: 'sans', alinhar: 'esquerda', palavras: [0.08, 0.38, 0.96]}, {texto: "mais fechado.”", estilo: 'serifa', alinhar: 'direita', palavras: [1.85, 2.15]}]} />
+				<LegendaRef name="“O peito ficava mais fechado.”" from={0} durationInFrames={102} centroY={640} linhas={[{texto: "“O peito ficava", estilo: 'sans', alinhar: 'esquerda', palavras: [0.08, 0.38, 0.96]}, {texto: "mais fechado.”", estilo: 'serifa', alinhar: 'direita', palavras: [1.85, 2.15]}]} />
 				<LegendaRef name="Quando o coração bombeia com menos força," from={102} durationInFrames={58} centroY={450} linhas={[{texto: "Quando o coração", estilo: 'sans', alinhar: 'esquerda', palavras: [0.06, 0.32, 0.45]}, {texto: "bombeia", estilo: 'serifa', alinhar: 'direita', palavras: [0.84]}, {texto: "com menos", estilo: 'sans', alinhar: 'esquerda', palavras: [1.36, 1.49]}, {texto: "força,", estilo: 'serifa', alinhar: 'direita', palavras: [1.75]}]} />
 				<LegendaRef name="o peito pesa e até respirar cansa." from={160} durationInFrames={88} centroY={450} linhas={[{texto: "o peito pesa e até", estilo: 'sans', alinhar: 'esquerda', palavras: [0.06, 0.2, 0.47, 0.75, 0.88]}, {texto: "respirar cansa.", estilo: 'serifa', alinhar: 'direita', palavras: [1.16, 1.57]}]} />
 				<LegendaRef name="O remédio cuida do coração." from={248} durationInFrames={48} centroY={1060} linhas={[{texto: "O remédio cuida", estilo: 'sans', alinhar: 'esquerda', palavras: [0.06, 0.19, 0.6]}, {texto: "do coração.", estilo: 'serifa', alinhar: 'direita', palavras: [0.86, 1.0]}]} />
@@ -48,8 +49,9 @@ export const AnuncioCleide = () => {
 				<LegendaRef name="Zona Leste, Centro e Zona Norte de São Paulo." from={470} durationInFrames={101} centroY={450} linhas={[{texto: "Zona Leste, Centro e", estilo: 'sans', alinhar: 'esquerda', palavras: [0.06, 0.46, 0.86, 1.25]}, {texto: "Zona Norte de São Paulo.", estilo: 'serifa', alinhar: 'direita', palavras: [1.45, 1.85, 2.25, 2.44, 2.64]}]} />
 				<LegendaRef name="Se alguém da sua família tem problema no coração" from={571} durationInFrames={78} centroY={450} linhas={[{texto: "Se alguém", estilo: 'sans', alinhar: 'esquerda', palavras: [0.06, 0.18]}, {texto: "da sua família", estilo: 'serifa', alinhar: 'direita', palavras: [0.54, 0.67, 0.79]}, {texto: "tem problema", estilo: 'sans', alinhar: 'esquerda', palavras: [1.44, 1.59]}, {texto: "no coração", estilo: 'serifa', alinhar: 'direita', palavras: [2.06, 2.21]}]} />
 				<LegendaRef name="e anda se cansando pra tudo," from={649} durationInFrames={55} centroY={450} linhas={[{texto: "e anda se cansando", estilo: 'sans', alinhar: 'esquerda', palavras: [0.06, 0.21, 0.52, 0.68]}, {texto: "pra tudo,", estilo: 'serifa', alinhar: 'direita', palavras: [1.14, 1.3]}]} />
-				<LegendaRef name="me chama no WhatsApp." from={704} durationInFrames={53} centroY={450} linhas={[{texto: "me chama no", estilo: 'sans', alinhar: 'esquerda', palavras: [0.06, 0.18, 0.43]}, {texto: "WhatsApp.", estilo: 'serifa', alinhar: 'direita', palavras: [0.55]}]} />
+				<LegendaRef name="me chama no WhatsApp." from={704} durationInFrames={43} centroY={450} linhas={[{texto: "me chama no", estilo: 'sans', alinhar: 'esquerda', palavras: [0.06, 0.18, 0.43]}, {texto: "WhatsApp.", estilo: 'serifa', alinhar: 'direita', palavras: [0.55]}]} />
 			</Track>
+			<TituloFixo name="Título fixo" from={0} durationInFrames={97} etiqueta="Insuficiência cardíaca" titulo="Ela sentia o peito pesado" y={278} />
 			<Assinatura name="Assinatura" from={413} durationInFrames={56} texto="GABRIEL MARTINS · FISIOTERAPEUTA · CREFITO-3/277741-F" y={318} />
 			<Selo name="Nova região" from={510} durationInFrames={57} texto="Nova região: Zona Oeste" centroY={612} />
 		</AbsoluteFill>
