@@ -93,7 +93,7 @@ const CartaoFinalInner = () => {
 					marginTop: 10,
 				}}
 			>
-				Zona Leste, Centro, Zona Norte e Lapa · SP
+				Zona Oeste, Centro, Zona Norte e Lapa · SP
 			</Interactive.Div>
 			<Interactive.Div
 				name="Instagram"
