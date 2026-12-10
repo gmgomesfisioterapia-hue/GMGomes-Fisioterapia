@@ -1,61 +1,43 @@
 import {Video} from '@remotion/media';
-import {
-	AbsoluteFill,
-	Easing,
-	interpolate,
-	Interactive,
-	staticFile,
-	useCurrentFrame,
-	useVideoConfig,
-} from 'remotion';
+import {AbsoluteFill, interpolate, Interactive, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
 type Props = {
 	readonly arquivo: string;
-	// Cortes do vídeo original (s): ganham um desfoque rápido.
-	readonly cortes: number[];
-	// Zoom de ênfase: a partir de cada tempo (s), a escala muda.
+	// Zoom em corte seco: a partir de cada tempo (s), a escala muda na hora.
 	readonly zooms: {readonly em: number; readonly escala: number}[];
+	// Trechos (s) com o fundo desfocado para dar ênfase à frase.
+	readonly desfoques: {readonly de: number; readonly ate: number}[];
 };
 
-// O vídeo inteiro com o áudio original, zoom de ênfase entre frases
-// e desfoque nos cortes.
-const CameraInner = ({arquivo, cortes, zooms}: Props) => {
+const CameraInner = ({arquivo, zooms, desfoques}: Props) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const t = frame / fps;
 
-	// Zoom: troca rápida (3 frames) para a nova escala + leve deriva contínua.
 	let escala = 1;
-	let inicioAtual = 0;
-	for (let i = 0; i < zooms.length; i++) {
-		const z = zooms[i];
+	for (const z of zooms) {
 		if (t >= z.em) {
-			const anterior = i > 0 ? zooms[i - 1].escala : 1;
-			escala = interpolate(t, [z.em, z.em + 3 / fps], [anterior, z.escala], {
-				extrapolateLeft: 'clamp',
-				extrapolateRight: 'clamp',
-				easing: Easing.bezier(0.33, 1, 0.68, 1),
-			});
-			inicioAtual = z.em;
+			escala = z.escala;
 		}
 	}
-	const deriva = 1 + Math.min(t - inicioAtual, 4) * 0.006;
 
-	// Desfoque nos cortes: pico de 16 px exatamente no corte, ±5 frames.
-	let desfoque = 0;
-	for (const c of cortes) {
-		const d = Math.abs(t - c) * fps;
-		if (d < 5) {
-			desfoque = Math.max(desfoque, Math.cos((d / 5) * (Math.PI / 2)) ** 1.5);
-		}
+	let d = 0;
+	for (const b of desfoques) {
+		d = Math.max(
+			d,
+			Math.min(
+				interpolate(t, [b.de, b.de + 2 / fps], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
+				interpolate(t, [b.ate - 2 / fps, b.ate], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
+			),
+		);
 	}
 
 	return (
 		<AbsoluteFill
 			style={{
-				scale: escala * deriva * (1 + desfoque * 0.06),
-				transformOrigin: '50% 45%',
-				filter: desfoque > 0 ? `blur(${(desfoque * 16).toFixed(2)}px) brightness(${(1 + desfoque * 0.12).toFixed(3)})` : 'none',
+				scale: escala * (1 + d * 0.08),
+				transformOrigin: '50% 42%',
+				filter: d > 0 ? `blur(${(d * 22).toFixed(2)}px) brightness(${(1 - d * 0.12).toFixed(3)})` : 'none',
 			}}
 		>
 			<Video name="Anúncio (vídeo original)" src={staticFile(arquivo)} objectFit="cover" style={{width: '100%', height: '100%'}} />
