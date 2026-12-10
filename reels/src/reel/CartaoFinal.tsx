@@ -107,19 +107,6 @@ const CartaoFinalInner = () => {
 			>
 				@gabrielfisiorespiratorio
 			</Interactive.Div>
-			<Interactive.Div
-				name="Autorização"
-				style={{
-					fontFamily: sans,
-					fontWeight: 400,
-					fontSize: 24,
-					lineHeight: 1.35,
-					color: 'rgba(240, 232, 219, 0.55)',
-					marginTop: 44,
-				}}
-			>
-				Imagens de março de 2026, publicadas com autorização.
-			</Interactive.Div>
 		</div>
 	);
 };
