@@ -6,7 +6,7 @@ import {
 	useCurrentFrame,
 	useVideoConfig,
 } from 'remotion';
-import {DOURADO, serifa} from './fontes';
+import {legendaSans, legendaSerifa} from './fontes';
 
 type Props = {
 	readonly linhaBranca: string;
@@ -15,27 +15,83 @@ type Props = {
 	readonly atraso: number;
 	readonly animar: boolean;
 	readonly saida: number;
+	readonly framesPorPalavra: number;
 };
 
-const ALTURA_BRANCA = 90; // 78 px × 1,15
-const ALTURA_DOURADA = 99; // 86 px × 1,15
-const ESPACO = 6;
-const SOMBRA = '0 2px 14px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.35)';
+// Estilo de legenda palavra por palavra:
+// 1ª linha em sans negrito, 2ª linha em serifa itálica maior, ambas brancas,
+// com sombra suave e sem faixa atrás. Cada palavra entra com fade,
+// desfoque e uma pequena subida.
+const SOMBRA_SANS =
+	'0 0 24px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.5)';
+const SOMBRA_SERIFA =
+	'0 0 26px rgba(0, 0, 0, 0.55), 0 2px 10px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.45)';
 
-// Fade + subida de 20 px em 8 frames, começando em `inicio`.
-const entrada = (frame: number, inicio: number, animar: boolean) => {
+const ALTURA_SANS = 70; // 58 px × 1,2
+const ALTURA_SERIFA = 80; // 84 px × 0,95
+const ENCAIXE = -4; // a linha em itálico encosta na de cima
+
+const Palavra = ({
+	texto,
+	inicio,
+	animar,
+}: {
+	readonly texto: string;
+	readonly inicio: number;
+	readonly animar: boolean;
+}) => {
+	const frame = useCurrentFrame();
 	if (!animar) {
-		return {opacity: 1, translate: '0px 0px'};
+		return <span style={{display: 'inline-block'}}>{texto}</span>;
 	}
 	const opcoes = {
 		extrapolateLeft: 'clamp',
 		extrapolateRight: 'clamp',
 		easing: Easing.bezier(0.16, 1, 0.3, 1),
 	} as const;
-	return {
-		opacity: interpolate(frame, [inicio, inicio + 8], [0, 1], opcoes),
-		translate: `0px ${interpolate(frame, [inicio, inicio + 8], [20, 0], opcoes)}px`,
-	};
+	const t = interpolate(frame, [inicio, inicio + 7], [0, 1], opcoes);
+	return (
+		<span
+			style={{
+				display: 'inline-block',
+				opacity: t,
+				filter: t < 1 ? `blur(${((1 - t) * 8).toFixed(2)}px)` : 'none',
+				translate: `0px ${((1 - t) * 14).toFixed(2)}px`,
+			}}
+		>
+			{texto}
+		</span>
+	);
+};
+
+const Linha = ({
+	texto,
+	primeiraPalavra,
+	atraso,
+	framesPorPalavra,
+	animar,
+}: {
+	readonly texto: string;
+	readonly primeiraPalavra: number;
+	readonly atraso: number;
+	readonly framesPorPalavra: number;
+	readonly animar: boolean;
+}) => {
+	const palavras = texto.split(' ').filter((p) => p.length > 0);
+	return (
+		<>
+			{palavras.map((p, i) => (
+				<span key={`${p}-${i}`}>
+					{i > 0 ? ' ' : null}
+					<Palavra
+						texto={p}
+						inicio={atraso + (primeiraPalavra + i) * framesPorPalavra}
+						animar={animar}
+					/>
+				</span>
+			))}
+		</>
+	);
 };
 
 const LegendaInner = ({
@@ -45,10 +101,10 @@ const LegendaInner = ({
 	atraso,
 	animar,
 	saida,
+	framesPorPalavra,
 }: Props) => {
 	const frame = useCurrentFrame();
 	const {durationInFrames} = useVideoConfig();
-	// Saída suave do bloco inteiro antes do corte
 	const opacidadeSaida =
 		animar && saida > 0
 			? interpolate(frame, [durationInFrames - saida, durationInFrames - 1], [1, 0], {
@@ -56,75 +112,68 @@ const LegendaInner = ({
 					extrapolateRight: 'clamp',
 				})
 			: 1;
-	const temDourada = linhaDourada.trim().length > 0;
-	const alturaBloco = temDourada
-		? ALTURA_BRANCA + ESPACO + ALTURA_DOURADA
-		: ALTURA_BRANCA;
-	const topoBloco = centroY - alturaBloco / 2;
 
-	const faixa = animar
-		? interpolate(frame, [atraso, atraso + 8], [0, 1], {
-				extrapolateLeft: 'clamp',
-				extrapolateRight: 'clamp',
-			})
-		: 1;
+	const temSegunda = linhaDourada.trim().length > 0;
+	const palavrasPrimeira = linhaBranca.split(' ').filter((p) => p.length > 0).length;
+	const alturaBloco = temSegunda
+		? ALTURA_SANS + ENCAIXE + ALTURA_SERIFA
+		: ALTURA_SANS;
+	const topoBloco = centroY - alturaBloco / 2;
 
 	return (
 		<AbsoluteFill style={{pointerEvents: 'none', opacity: opacidadeSaida}}>
-			{/* Faixa escura suave na largura toda, sem caixinha */}
 			<div
 				style={{
 					position: 'absolute',
-					left: 0,
-					right: 0,
-					top: centroY - 200,
-					height: 400,
-					opacity: faixa,
-					background:
-						'linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0) 100%)',
-				}}
-			/>
-			<div
-				style={{
-					position: 'absolute',
-					left: 80,
-					right: 80,
+					left: 60,
+					right: 60,
 					top: topoBloco,
-					height: ALTURA_BRANCA,
+					height: ALTURA_SANS,
 					textAlign: 'center',
-					fontFamily: serifa,
-					fontWeight: 500,
-					fontSize: 78,
-					lineHeight: 1.15,
+					fontFamily: legendaSans,
+					fontWeight: 600,
+					fontSize: 58,
+					lineHeight: 1.2,
+					letterSpacing: '-0.01em',
 					color: '#FFFFFF',
-					textShadow: SOMBRA,
+					textShadow: SOMBRA_SANS,
 					whiteSpace: 'nowrap',
-					...entrada(frame, atraso, animar),
 				}}
 			>
-				{linhaBranca}
+				<Linha
+					texto={linhaBranca}
+					primeiraPalavra={0}
+					atraso={atraso}
+					framesPorPalavra={framesPorPalavra}
+					animar={animar}
+				/>
 			</div>
-			{temDourada ? (
+			{temSegunda ? (
 				<div
 					style={{
 						position: 'absolute',
 						left: 40,
 						right: 40,
-						top: topoBloco + ALTURA_BRANCA + ESPACO,
-						height: ALTURA_DOURADA,
+						top: topoBloco + ALTURA_SANS + ENCAIXE,
+						height: ALTURA_SERIFA,
 						textAlign: 'center',
-						fontFamily: serifa,
+						fontFamily: legendaSerifa,
 						fontStyle: 'italic',
-						fontWeight: 600,
-						fontSize: 86,
-						lineHeight: 1.15,
-						color: DOURADO,
-						textShadow: SOMBRA,
+						fontWeight: 400,
+						fontSize: 84,
+						lineHeight: 0.95,
+						color: 'rgba(255, 255, 255, 0.92)',
+						textShadow: SOMBRA_SERIFA,
 						whiteSpace: 'nowrap',
-						...entrada(frame, atraso + 6, animar),
 					}}
 				>
-					{linhaDourada}
+					<Linha
+						texto={linhaDourada}
+						primeiraPalavra={palavrasPrimeira}
+						atraso={atraso}
+						framesPorPalavra={framesPorPalavra}
+						animar={animar}
+					/>
 				</div>
 			) : null}
 		</AbsoluteFill>
@@ -135,8 +184,8 @@ export const Legenda = Interactive.create({
 	Component: LegendaInner,
 	layout: 'absolute-fill',
 	schema: {
-		linhaBranca: {type: 'string', default: '', description: 'Linha branca'},
-		linhaDourada: {type: 'string', default: '', description: 'Linha dourada'},
+		linhaBranca: {type: 'string', default: '', description: 'Linha em sans negrito'},
+		linhaDourada: {type: 'string', default: '', description: 'Linha em serifa itálica'},
 		centroY: {
 			type: 'number',
 			hiddenFromList: false,
@@ -153,7 +202,16 @@ export const Legenda = Interactive.create({
 			min: 0,
 			step: 1,
 			integer: true,
-			description: 'Frames até a entrada',
+			description: 'Frames até a primeira palavra',
+		},
+		framesPorPalavra: {
+			type: 'number',
+			hiddenFromList: false,
+			default: 5,
+			min: 1,
+			step: 1,
+			integer: true,
+			description: 'Frames entre uma palavra e a próxima',
 		},
 		saida: {
 			type: 'number',

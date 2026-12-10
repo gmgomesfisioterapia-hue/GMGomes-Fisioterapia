@@ -22,10 +22,18 @@ type Props = {
 // Intensidade 0 → 1 nas pontas do corte (pico exatamente no corte).
 const curva = (x: number) => Math.sin((Math.PI / 2) * x) ** 1.5;
 
+// Tratamento de cor mais escuro e fechado (estilo da referência),
+// para a legenda branca ler bem sem faixa atrás.
+const GRADE = 'brightness(0.82) contrast(1.1) saturate(0.78)';
+
 const filtroDoTom = (intensidade: number, tom: string) => {
 	if (intensidade <= 0) {
-		return 'none';
+		return GRADE;
 	}
+	return `${GRADE} ${filtroTransicao(intensidade, tom)}`;
+};
+
+const filtroTransicao = (intensidade: number, tom: string) => {
 	const blur = `blur(${(intensidade * 16).toFixed(2)}px)`;
 	if (tom === 'claro') {
 		return `${blur} brightness(${(1 + intensidade * 0.45).toFixed(3)})`;
