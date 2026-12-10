@@ -8,6 +8,7 @@ const fontes = [
 	['Cormorant Garamond', 'cormorant-garamond-latin-600-italic.woff2', '600', 'italic'],
 	['Inter', 'inter-latin-400-normal.woff2', '400', 'normal'],
 	['Inter', 'inter-latin-600-normal.woff2', '600', 'normal'],
+	['Poppins', 'poppins-latin-500-normal.woff2', '500', 'normal'],
 	['Poppins', 'poppins-latin-600-normal.woff2', '600', 'normal'],
 	['Instrument Serif', 'instrument-serif-latin-400-italic.woff2', '400', 'italic'],
 ] as const;
