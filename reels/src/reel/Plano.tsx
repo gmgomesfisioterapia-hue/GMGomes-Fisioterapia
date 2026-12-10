@@ -22,12 +22,15 @@ type Props = {
 // Intensidade 0 → 1 nas pontas do corte (pico exatamente no corte).
 const curva = (x: number) => Math.sin((Math.PI / 2) * x) ** 1.5;
 
-// O tratamento de cor fica nos arquivos *_tratado.mp4 (scripts/tratar-cor.sh).
+// Tratamento de cor mais escuro e fechado (estilo da referência),
+// para a legenda branca ler bem sem faixa atrás.
+const GRADE = 'brightness(0.82) contrast(1.1) saturate(0.78)';
+
 const filtroDoTom = (intensidade: number, tom: string) => {
 	if (intensidade <= 0) {
-		return 'none';
+		return GRADE;
 	}
-	return filtroTransicao(intensidade, tom);
+	return `${GRADE} ${filtroTransicao(intensidade, tom)}`;
 };
 
 const filtroTransicao = (intensidade: number, tom: string) => {
