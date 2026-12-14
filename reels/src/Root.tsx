@@ -2,6 +2,8 @@ import {Composition, Folder, Still} from 'remotion';
 import {AnuncioCleide} from './anuncio/AnuncioCleide';
 import {Capa} from './reel/Capa';
 import {ReelVinteEPoucos} from './reel/ReelVinteEPoucos';
+import {Capa79Anos} from './reel79/Capa79Anos';
+import {Reel79Anos} from './reel79/Reel79Anos';
 
 export const RemotionRoot: React.FC = () => {
 	return (
@@ -23,6 +25,15 @@ export const RemotionRoot: React.FC = () => {
 				width={1080}
 				height={1920}
 			/>
+			<Composition
+				id="Reel79Anos"
+				component={Reel79Anos}
+				durationInFrames={516}
+				fps={30}
+				width={1080}
+				height={1920}
+			/>
+			<Still id="Capa79Anos" component={Capa79Anos} width={1080} height={1920} />
 		</Folder>
 	);
 };

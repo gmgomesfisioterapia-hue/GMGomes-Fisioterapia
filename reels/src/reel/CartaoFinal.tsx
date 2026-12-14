@@ -3,7 +3,7 @@ import {CREME, DOURADO, sans, serifa} from './fontes';
 
 // Cartão final. O conteúdo fica centralizado dentro da área livre da tela
 // (abaixo dos 14 % de cima e acima dos 35 % de baixo).
-const CartaoFinalInner = () => {
+const CartaoFinalInner = ({autorizacao}: {readonly autorizacao: string}) => {
 	return (
 		<div
 			style={{
@@ -107,6 +107,21 @@ const CartaoFinalInner = () => {
 			>
 				@gabrielfisiorespiratorio
 			</Interactive.Div>
+			{autorizacao.trim().length > 0 ? (
+				<Interactive.Div
+					name="Autorização"
+					style={{
+						fontFamily: sans,
+						fontWeight: 400,
+						fontSize: 24,
+						lineHeight: 1.35,
+						color: 'rgba(240, 232, 219, 0.6)',
+						marginTop: 36,
+					}}
+				>
+					{autorizacao}
+				</Interactive.Div>
+			) : null}
 		</div>
 	);
 };
@@ -114,5 +129,8 @@ const CartaoFinalInner = () => {
 export const CartaoFinal = Interactive.create({
 	Component: CartaoFinalInner,
 	layout: 'absolute-fill',
-	schema: {...Interactive.backgroundSchema},
+	schema: {
+		...Interactive.backgroundSchema,
+		autorizacao: {type: 'string', default: '', description: 'Linha de autorização (vazia some)'},
+	},
 });
