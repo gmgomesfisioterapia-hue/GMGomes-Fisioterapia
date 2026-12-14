@@ -26,7 +26,7 @@ export const Reel79Anos = () => {
 				<TransitionSeries.Sequence name="2 · Oxímetro" durationInFrames={90}>
 					<Plano name="Oxímetro · 13/11" arquivo="R79-2-oximetro.mp4" inicioEmSegundos={0} velocidade={1} zoomLento entradaFrames={8} entradaTom="claro" saidaFrames={11} saidaTom="neutro" />
 					<DataPilula name="Data" texto="13 de novembro" y={290} saida={8} />
-					<Legenda name="Texto 2" linhaBranca="No começo, não conseguia" linhaDourada="dois exercícios seguidos." centroY={1135} atraso={6} framesPorPalavra={5} animar saida={8} />
+					<Legenda name="Texto 2" linhaBranca="No começo, ele não conseguia" linhaDourada="fazer dois exercícios seguidos." centroY={1135} atraso={6} framesPorPalavra={5} animar saida={8} />
 				</TransitionSeries.Sequence>
 				<TransitionSeries.Overlay durationInFrames={22}>
 					<Transicao name="Luz dourada (quatro semanas)" estilo="luz-dourada" direcao="esquerda" />
