@@ -57,7 +57,7 @@ export const Reel79Anos = () => {
 					<CartaoFinal
 						name="Cartão final"
 						style={{backgroundColor: '#2B1E16'}}
-						autorizacao="Imagens de 13 de novembro e 11 de dezembro de 2026, publicadas com autorização."
+						chamada="" chamadaDourada="" nota="" autorizacao="Imagens de 13 de novembro e 11 de dezembro de 2026, publicadas com autorização."
 					/>
 				</TransitionSeries.Sequence>
 			</TransitionSeries>

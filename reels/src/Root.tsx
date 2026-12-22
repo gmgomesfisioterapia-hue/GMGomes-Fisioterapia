@@ -4,6 +4,8 @@ import {Capa} from './reel/Capa';
 import {ReelVinteEPoucos} from './reel/ReelVinteEPoucos';
 import {Capa79Anos} from './reel79/Capa79Anos';
 import {Reel79Anos} from './reel79/Reel79Anos';
+import {CapaEscolhas} from './reelEscolhas/CapaEscolhas';
+import {ReelEscolhas} from './reelEscolhas/ReelEscolhas';
 
 export const RemotionRoot: React.FC = () => {
 	return (
@@ -34,6 +36,15 @@ export const RemotionRoot: React.FC = () => {
 				height={1920}
 			/>
 			<Still id="Capa79Anos" component={Capa79Anos} width={1080} height={1920} />
+			<Composition
+				id="ReelEscolhas"
+				component={ReelEscolhas}
+				durationInFrames={537}
+				fps={30}
+				width={1080}
+				height={1920}
+			/>
+			<Still id="CapaEscolhas" component={CapaEscolhas} width={1080} height={1920} />
 		</Folder>
 	);
 };

@@ -48,7 +48,7 @@ export const ReelVinteEPoucos = () => {
 				</TransitionSeries.Sequence>
 				<TransitionSeries.Transition presentation={fade()} timing={linearTiming({durationInFrames: 10})} />
 				<TransitionSeries.Sequence name="6 · Cartão final" durationInFrames={72}>
-					<CartaoFinal name="Cartão final" style={{backgroundColor: '#2B1E16'}} autorizacao="" />
+					<CartaoFinal name="Cartão final" style={{backgroundColor: '#2B1E16'}} chamada="" chamadaDourada="" nota="" autorizacao="" />
 				</TransitionSeries.Sequence>
 			</TransitionSeries>
 		</AbsoluteFill>

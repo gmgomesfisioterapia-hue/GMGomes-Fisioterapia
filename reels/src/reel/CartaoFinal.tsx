@@ -3,7 +3,17 @@ import {CREME, DOURADO, sans, serifa} from './fontes';
 
 // Cartão final. O conteúdo fica centralizado dentro da área livre da tela
 // (abaixo dos 14 % de cima e acima dos 35 % de baixo).
-const CartaoFinalInner = ({autorizacao}: {readonly autorizacao: string}) => {
+const CartaoFinalInner = ({
+	autorizacao,
+	chamada,
+	chamadaDourada,
+	nota,
+}: {
+	readonly autorizacao: string;
+	readonly chamada: string;
+	readonly chamadaDourada: string;
+	readonly nota: string;
+}) => {
 	return (
 		<div
 			style={{
@@ -20,6 +30,22 @@ const CartaoFinalInner = ({autorizacao}: {readonly autorizacao: string}) => {
 				color: CREME,
 			}}
 		>
+			{chamada.trim().length > 0 ? (
+				<Interactive.Div
+					name="Chamada"
+					style={{fontFamily: serifa, fontWeight: 500, fontSize: 76, lineHeight: 1.05, color: '#F0E8DB'}}
+				>
+					{chamada}
+				</Interactive.Div>
+			) : null}
+			{chamadaDourada.trim().length > 0 ? (
+				<Interactive.Div
+					name="Chamada dourada"
+					style={{fontFamily: serifa, fontStyle: 'italic', fontWeight: 600, fontSize: 70, lineHeight: 1.1, color: '#E2B868', marginBottom: 56}}
+				>
+					{chamadaDourada}
+				</Interactive.Div>
+			) : null}
 			<Interactive.Div
 				name="Nome"
 				style={{
@@ -107,6 +133,14 @@ const CartaoFinalInner = ({autorizacao}: {readonly autorizacao: string}) => {
 			>
 				@gabrielfisiorespiratorio
 			</Interactive.Div>
+			{nota.trim().length > 0 ? (
+				<Interactive.Div
+					name="Nota"
+					style={{fontFamily: sans, fontWeight: 400, fontSize: 26, lineHeight: 1.35, color: 'rgba(240, 232, 219, 0.75)', marginTop: 36}}
+				>
+					{nota}
+				</Interactive.Div>
+			) : null}
 			{autorizacao.trim().length > 0 ? (
 				<Interactive.Div
 					name="Autorização"
@@ -116,7 +150,7 @@ const CartaoFinalInner = ({autorizacao}: {readonly autorizacao: string}) => {
 						fontSize: 24,
 						lineHeight: 1.35,
 						color: 'rgba(240, 232, 219, 0.6)',
-						marginTop: 36,
+						marginTop: nota.trim().length > 0 ? 10 : 36,
 					}}
 				>
 					{autorizacao}
@@ -132,5 +166,8 @@ export const CartaoFinal = Interactive.create({
 	schema: {
 		...Interactive.backgroundSchema,
 		autorizacao: {type: 'string', default: '', description: 'Linha de autorização (vazia some)'},
+		chamada: {type: 'string', default: '', description: 'Chamada (vazia some)'},
+		chamadaDourada: {type: 'string', default: '', description: 'Chamada em dourado (vazia some)'},
+		nota: {type: 'string', default: '', description: 'Nota pequena (vazia some)'},
 	},
 });
