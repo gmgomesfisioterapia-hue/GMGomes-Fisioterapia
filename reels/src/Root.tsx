@@ -6,6 +6,8 @@ import {Capa79Anos} from './reel79/Capa79Anos';
 import {Reel79Anos} from './reel79/Reel79Anos';
 import {CapaEscolhas} from './reelEscolhas/CapaEscolhas';
 import {ReelEscolhas} from './reelEscolhas/ReelEscolhas';
+import {CapaMetaPai} from './reelMeta/CapaMetaPai';
+import {ReelMetaPai} from './reelMeta/ReelMetaPai';
 
 export const RemotionRoot: React.FC = () => {
 	return (
@@ -45,6 +47,15 @@ export const RemotionRoot: React.FC = () => {
 				height={1920}
 			/>
 			<Still id="CapaEscolhas" component={CapaEscolhas} width={1080} height={1920} />
+			<Composition
+				id="ReelMetaPai"
+				component={ReelMetaPai}
+				durationInFrames={666}
+				fps={30}
+				width={1080}
+				height={1920}
+			/>
+			<Still id="CapaMetaPai" component={CapaMetaPai} width={1080} height={1920} />
 		</Folder>
 	);
 };

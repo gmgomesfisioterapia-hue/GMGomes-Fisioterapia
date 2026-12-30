@@ -16,6 +16,7 @@ type Props = {
 	readonly animar: boolean;
 	readonly saida: number;
 	readonly framesPorPalavra: number;
+	readonly inicioSegunda: number;
 };
 
 // Estilo de legenda palavra por palavra:
@@ -102,6 +103,7 @@ const LegendaInner = ({
 	animar,
 	saida,
 	framesPorPalavra,
+	inicioSegunda,
 }: Props) => {
 	const frame = useCurrentFrame();
 	const {durationInFrames} = useVideoConfig();
@@ -169,8 +171,8 @@ const LegendaInner = ({
 				>
 					<Linha
 						texto={linhaDourada}
-						primeiraPalavra={palavrasPrimeira}
-						atraso={atraso}
+						primeiraPalavra={inicioSegunda >= 0 ? 0 : palavrasPrimeira}
+						atraso={inicioSegunda >= 0 ? inicioSegunda : atraso}
 						framesPorPalavra={framesPorPalavra}
 						animar={animar}
 					/>
@@ -212,6 +214,15 @@ export const Legenda = Interactive.create({
 			step: 1,
 			integer: true,
 			description: 'Frames entre uma palavra e a próxima',
+		},
+		inicioSegunda: {
+			type: 'number',
+			hiddenFromList: false,
+			default: -1,
+			min: -1,
+			step: 1,
+			integer: true,
+			description: 'Frame em que a 2ª linha começa (-1 = logo após a 1ª)',
 		},
 		saida: {
 			type: 'number',
